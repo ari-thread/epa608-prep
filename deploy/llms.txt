@@ -31,6 +31,33 @@ The practice questions are original study material. This site is not affiliated 
 - [R-1234yf service guide](https://608fieldprep.com/609/r-1234yf-service): R-1234yf flammability, SAE J2843, J2851, and J3030 equipment, fittings, and Section 609 rules.
 - [Sources](https://608fieldprep.com/609/sources): Official EPA and eCFR sources used for the 609 material.
 
+## Refrigerant PT charts
+
+- [Refrigerant PT charts index](https://608fieldprep.com/pt-chart/): Saturation pressure (psig) by temperature from -40 °F to 150 °F for 13 refrigerants, with °C, ASHRAE 34 safety class, and AR4/AR5 GWP. Zeotropic blends list bubble (liquid) and dew (vapor) pressures.
+- [R-410A PT chart](https://608fieldprep.com/pt-chart/r-410a)
+- [R-22 PT chart](https://608fieldprep.com/pt-chart/r-22)
+- [R-134a PT chart](https://608fieldprep.com/pt-chart/r-134a)
+- [R-32 PT chart](https://608fieldprep.com/pt-chart/r-32)
+- [R-454B PT chart](https://608fieldprep.com/pt-chart/r-454b)
+- [R-1234yf PT chart](https://608fieldprep.com/pt-chart/r-1234yf)
+- [R-404A PT chart](https://608fieldprep.com/pt-chart/r-404a)
+- [R-407C PT chart](https://608fieldprep.com/pt-chart/r-407c)
+- [R-290 (propane) PT chart](https://608fieldprep.com/pt-chart/r-290)
+- [R-744 (CO2) PT chart](https://608fieldprep.com/pt-chart/r-744)
+- [R-448A PT chart](https://608fieldprep.com/pt-chart/r-448a)
+- [R-449A PT chart](https://608fieldprep.com/pt-chart/r-449a)
+- [R-513A PT chart](https://608fieldprep.com/pt-chart/r-513a)
+
+## Free HVAC calculators
+
+- [Calculators](https://608fieldprep.com/tools/): Free client-side HVAC calculators.
+- [Superheat and subcooling calculator](https://608fieldprep.com/tools/superheat-subcooling): Pick a refrigerant, enter gauge or line pressure and line temperature, and get saturation temperature plus superheat or subcooling. Blends use dew temperature for superheat and bubble temperature for subcooling.
+- [EPA leak-rate calculator](https://608fieldprep.com/tools/leak-rate): Annualizing and rolling average leak rate per 40 CFR 82.152, compared with the 30%, 20%, and 10% thresholds in 40 CFR 82.157.
+
+## Printable cheat sheet
+
+- [608 & 609 Cheat Sheet (PDF, $5)](https://608fieldprep.com/cheat-sheet/): Printable 2-page PDF covering EPA Section 608 and Section 609 key tables.
+
 ## Pro
 
 - [Unlock Pro for $19 one-time](https://buy.stripe.com/4gM3cw7wO0AF73KgqHcIE00): A single $19 USD payment through Stripe, with no subscription. Includes all 141 practice questions, unlimited timed 25- and 100-question exams, and full missed-question review.

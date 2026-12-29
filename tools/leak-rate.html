@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPA Leak Rate Calculator: Annualizing and Rolling Average Methods | 608 Field Prep</title>
+<meta name="description" content="Free EPA leak-rate calculator for 40 CFR 82.157. Calculate the annualizing or rolling average leak rate and compare it with the 30%, 20%, and 10% leak-rate thresholds.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101214">
+<meta property="og:type" content="article">
+<meta property="og:title" content="EPA Leak Rate Calculator: Annualizing and Rolling Average Methods | 608 Field Prep">
+<meta property="og:description" content="Free EPA leak-rate calculator for 40 CFR 82.157. Calculate the annualizing or rolling average leak rate and compare it with the 30%, 20%, and 10% leak-rate thresholds.">
+<meta property="og:site_name" content="608 Field Prep">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../pt.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "EPA leak-rate calculator",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "url": "https://608fieldprep.com/tools/leak-rate",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do you calculate the leak rate with the annualizing method?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Divide the pounds of refrigerant added by the full charge, divide that by the days since refrigerant was last added divided by 365 (using at most 365 days), then multiply by 100."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate the leak rate with the rolling average method?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Add up the pounds of refrigerant added over the previous 365 days, divide by the full charge, and multiply by 100."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are the EPA leak rate thresholds?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Under 40 CFR §82.157, the thresholds are 30% for industrial process refrigeration, 20% for commercial refrigeration, and 10% for comfort cooling and other covered appliances."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "608 Field Prep",
+     "item": "https://608fieldprep.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Tools",
+     "item": "https://608fieldprep.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "EPA leak-rate calculator",
+     "item": "https://608fieldprep.com/tools/leak-rate"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="canonical" href="https://608fieldprep.com/tools/leak-rate"><meta property="og:url" content="https://608fieldprep.com/tools/leak-rate">
+</head>
+<body>
+<header class="topbar"><div class="top-inner" style="padding-bottom:10px"><a class="brand" href="../index.html"><span class="brand-mark">608</span><span>FIELD PREP</span></a><a class="btn small" href="../pt-chart/">PT charts</a> <a class="btn small" href="../609/">EPA 609 prep</a></div></header>
+<main class="guide">
+<p class="kicker"><a href="./">Free tools</a></p>
+<h1>EPA leak-rate calculator</h1>
+<p class="lede">Calculate an appliance's leak rate with the annualizing method or the rolling average method, and compare it with the applicable threshold in 40 CFR §82.157.</p>
+<section><h2>Annualizing method</h2>
+<form id="a-form" class="calc" novalidate><div class="calc-grid">
+<label>Refrigerant added to return to full charge (lb)<input id="a-added" type="number" inputmode="decimal" step="any" min="0"></label>
+<label>Full charge (lb)<input id="a-charge" type="number" inputmode="decimal" step="any" min="0"></label>
+<label>Days since refrigerant was last added<input id="a-days" type="number" inputmode="numeric" step="1" min="0"></label>
+<label>Appliance type<select id="a-type"><option value="commercial">Commercial refrigeration (20%)</option><option value="ipr">Industrial process refrigeration (30%)</option><option value="comfort">Comfort cooling or other covered appliance (10%)</option></select></label>
+</div></form>
+<div id="a-result" class="calc-result" aria-live="polite"></div>
+<p><strong>Example:</strong> A commercial refrigeration appliance with a 200 lb full charge has 20 lb added 100 days after refrigerant was last added. (20 ÷ 200) ÷ (100 ÷ 365) × 100 = 36.5%, which is above the 20% threshold.</p>
+</section>
+<section><h2>Rolling average method</h2>
+<form id="r-form" class="calc" novalidate><div class="calc-grid">
+<label>Refrigerant added over the previous 365 days (lb)<input id="r-added" type="number" inputmode="decimal" step="any" min="0"></label>
+<label>Full charge (lb)<input id="r-charge" type="number" inputmode="decimal" step="any" min="0"></label>
+<label>Appliance type<select id="r-type"><option value="commercial">Commercial refrigeration (20%)</option><option value="ipr">Industrial process refrigeration (30%)</option><option value="comfort">Comfort cooling or other covered appliance (10%)</option></select></label>
+</div></form>
+<div id="r-result" class="calc-result" aria-live="polite"></div>
+<p><strong>Example:</strong> A comfort cooling appliance with a 100 lb full charge had 6 lb and 5 lb added during the previous 365 days. (6 + 5) ÷ 100 × 100 = 11%, which is above the 10% threshold.</p>
+</section>
+<noscript><p class="notice">The calculators need JavaScript. The formulas below let you calculate by hand.</p></noscript>
+<section><h2>The formulas</h2>
+<p>The definitions in 40 CFR §82.152 describe both methods.</p>
+<ul>
+<li><strong>Annualizing method:</strong> leak rate (%) = (pounds added ÷ full charge) ÷ (days since refrigerant was last added ÷ 365) × 100. Use the shorter of the days since the last addition or 365 days.</li>
+<li><strong>Rolling average method:</strong> leak rate (%) = pounds added over the previous 365 days ÷ full charge × 100. If less than a year has passed since the last successful follow-up verification test showing all identified leaks were repaired, use that shorter period.</li>
+</ul></section>
+<section><h2>Leak-rate thresholds</h2>
+<div class="table-wrap"><table><caption>40 CFR §82.157(c)(2)</caption><thead><tr><th scope="col">Appliance category</th><th scope="col">Threshold</th></tr></thead><tbody>
+<tr><th scope="row">Industrial process refrigeration</th><td>30%</td></tr>
+<tr><th scope="row">Commercial refrigeration</th><td>20%</td></tr>
+<tr><th scope="row">Comfort cooling and other covered appliances</th><td>10%</td></tr>
+</tbody></table></div>
+<p>Section 608 leak repair applies to appliances with a full charge of 50 lb or more of a Class I or Class II ozone-depleting refrigerant, or a blend containing one. It does not apply to appliances containing only substitute refrigerants such as HFCs. The owner or operator must calculate the leak rate every time refrigerant is added, unless the addition immediately follows a retrofit or installation of a new appliance, or qualifies as a seasonal variance (40 CFR §82.157(b)).</p>
+<p>The separate AIM Act rule, 40 CFR §84.106, uses the same 30%, 20%, and 10% thresholds for covered appliances with 15 lb or more of HFCs and substitutes with a GWP above 53, starting January 1, 2026. Read more in the <a href="../epa-608-leak-repair.html">EPA 608 leak repair guide</a>.</p>
+<p class="notice">This calculator is a study and reference aid. It does not determine compliance. Check the current regulation text and keep the required records.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2>
+<details><summary>How do you calculate the leak rate with the annualizing method?</summary><p>Divide the pounds of refrigerant added by the full charge, divide that by the days since refrigerant was last added divided by 365 (using at most 365 days), then multiply by 100.</p></details>
+<details><summary>How do you calculate the leak rate with the rolling average method?</summary><p>Add up the pounds of refrigerant added over the previous 365 days, divide by the full charge, and multiply by 100.</p></details>
+<details><summary>What are the EPA leak rate thresholds?</summary><p>Under 40 CFR §82.157, the thresholds are 30% for industrial process refrigeration, 20% for commercial refrigeration, and 10% for comfort cooling and other covered appliances.</p></details>
+</section>
+<section><h2>Related</h2><ul><li><a href="../epa-608-leak-repair.html">EPA 608 leak repair requirements</a></li><li><a href="./superheat-subcooling">Superheat and subcooling calculator</a></li><li><a href="../index.html">EPA 608 study app</a></li></ul></section>
+<section><h2>Sources</h2><ul>
+<li><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.152" rel="noopener">40 CFR §82.152</a> (definitions of the annualizing and rolling average methods)</li>
+<li><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.157" rel="noopener">40 CFR §82.157</a> (appliance maintenance and leak repair)</li>
+<li><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-84/subpart-C/section-84.106" rel="noopener">40 CFR §84.106</a> (AIM Act leak repair)</li>
+</ul></section>
+</main>
+<script src="./leak-rate.js"></script>
+<footer class="footer"><p>Independent study material. Not affiliated with or endorsed by the U.S. EPA or ESCO Institute. Chart values are calculated reference data, not a substitute for the equipment or refrigerant manufacturer's data.</p></footer>
+</body>
+</html>

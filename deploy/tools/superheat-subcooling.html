@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superheat and Subcooling Calculator for 13 Refrigerants | 608 Field Prep</title>
+<meta name="description" content="Free superheat and subcooling calculator: choose a refrigerant, enter pressure and line temperature, and get saturation temperature, superheat, or subcooling. Blends use dew point for superheat and bubble point for subcooling.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101214">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Superheat and Subcooling Calculator for 13 Refrigerants | 608 Field Prep">
+<meta property="og:description" content="Free superheat and subcooling calculator: choose a refrigerant, enter pressure and line temperature, and get saturation temperature, superheat, or subcooling. Blends use dew point for superheat and bubble point for subcooling.">
+<meta property="og:site_name" content="608 Field Prep">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../pt.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Superheat and subcooling calculator",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any",
+   "url": "https://608fieldprep.com/tools/superheat-subcooling",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How is superheat calculated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Superheat = suction line temperature − saturation temperature at the suction pressure. For a zeotropic blend, the saturation temperature is the dew point."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is subcooling calculated?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Subcooling = saturation temperature at the liquid-line pressure − liquid line temperature. For a zeotropic blend, the saturation temperature is the bubble point."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which refrigerants does this calculator support?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It supports R-410A, R-22, R-134a, R-32, R-454B, R-1234yf, R-404A, R-407C, R-290, R-744 (CO2), R-448A, R-449A, R-513A."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "608 Field Prep",
+     "item": "https://608fieldprep.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Tools",
+     "item": "https://608fieldprep.com/tools/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Superheat and subcooling calculator",
+     "item": "https://608fieldprep.com/tools/superheat-subcooling"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="canonical" href="https://608fieldprep.com/tools/superheat-subcooling"><meta property="og:url" content="https://608fieldprep.com/tools/superheat-subcooling">
+</head>
+<body>
+<header class="topbar"><div class="top-inner" style="padding-bottom:10px"><a class="brand" href="../index.html"><span class="brand-mark">608</span><span>FIELD PREP</span></a><a class="btn small" href="../pt-chart/">PT charts</a> <a class="btn small" href="../609/">EPA 609 prep</a></div></header>
+<main class="guide">
+<p class="kicker"><a href="./">Free tools</a></p>
+<h1>Superheat and subcooling calculator</h1>
+<p class="lede">Choose the refrigerant, enter the measured pressure and line temperature, and get the saturation temperature and the superheat or subcooling.</p>
+<form id="calc-form" class="calc" novalidate>
+<div class="calc-grid">
+<label>Refrigerant<select id="ref"></select></label>
+<label>Calculation<select id="mode"><option value="sh">Superheat</option><option value="sc">Subcooling</option></select></label>
+<label>Pressure<input id="pressure" type="number" inputmode="decimal" step="any" placeholder="e.g. 118"></label>
+<label>Pressure unit<select id="punit"><option value="psig">psig</option><option value="psia">psia</option><option value="bar">bar (absolute)</option><option value="kpa">kPa (absolute)</option></select></label>
+<label>Line temperature<input id="temp" type="number" inputmode="decimal" step="any" placeholder="e.g. 50"></label>
+<label>Temperature unit<select id="tunit"><option value="F">°F</option><option value="C">°C</option></select></label>
+</div>
+<noscript><p class="notice">This calculator needs JavaScript. You can use the <a href="../pt-chart/">PT charts</a> instead.</p></noscript>
+</form>
+<div id="result" class="calc-result" aria-live="polite"></div>
+<p id="blend-note" class="notice" hidden>This is a blend. Superheat uses the dew point (saturated vapor) and subcooling uses the bubble point (saturated liquid).</p>
+<section><h2>How it works</h2>
+<ul>
+<li><strong>Superheat</strong> = suction line temperature − saturation temperature at the suction pressure. For a zeotropic blend, the saturation temperature is the dew point.</li>
+<li><strong>Subcooling</strong> = saturation temperature at the liquid-line pressure − liquid line temperature. For a zeotropic blend, the saturation temperature is the bubble point.</li>
+</ul>
+<p>The calculator looks up the saturation temperature in data calculated with CoolProp in 1 °F steps and interpolates between points. It supports R-410A, R-22, R-134a, R-32, R-454B, R-1234yf, R-404A, R-407C, R-290, R-744 (CO2), R-448A, R-449A, R-513A. Target superheat and subcooling depend on the equipment, so compare results with the manufacturer's charging chart.</p>
+<p>Supported refrigerants: <a href="../pt-chart/r-410a">R-410A</a> <a href="../pt-chart/r-22">R-22</a> <a href="../pt-chart/r-134a">R-134a</a> <a href="../pt-chart/r-32">R-32</a> <a href="../pt-chart/r-454b">R-454B</a> <a href="../pt-chart/r-1234yf">R-1234yf</a> <a href="../pt-chart/r-404a">R-404A</a> <a href="../pt-chart/r-407c">R-407C</a> <a href="../pt-chart/r-290">R-290</a> <a href="../pt-chart/r-744">R-744 (CO2)</a> <a href="../pt-chart/r-448a">R-448A</a> <a href="../pt-chart/r-449a">R-449A</a> <a href="../pt-chart/r-513a">R-513A</a>.</p></section>
+<section class="faq"><h2>Frequently asked questions</h2>
+<details><summary>How is superheat calculated?</summary><p>Superheat = suction line temperature − saturation temperature at the suction pressure. For a zeotropic blend, the saturation temperature is the dew point.</p></details>
+<details><summary>How is subcooling calculated?</summary><p>Subcooling = saturation temperature at the liquid-line pressure − liquid line temperature. For a zeotropic blend, the saturation temperature is the bubble point.</p></details>
+<details><summary>Which refrigerants does this calculator support?</summary><p>It supports R-410A, R-22, R-134a, R-32, R-454B, R-1234yf, R-404A, R-407C, R-290, R-744 (CO2), R-448A, R-449A, R-513A.</p></details>
+</section>
+<section><h2>Related</h2><ul><li><a href="../pt-chart/">Refrigerant PT charts</a></li><li><a href="../refrigerant-pressure-temperature.html">Refrigerant pressure-temperature basics</a></li><li><a href="./leak-rate">EPA leak-rate calculator</a></li><li><a href="../index.html">EPA 608 study app</a></li><li><a href="../609/">EPA 609 study app</a></li></ul></section>
+</main>
+<script src="./pt-data.js"></script>
+<script src="./superheat-subcooling.js"></script>
+<footer class="footer"><p>Independent study material. Not affiliated with or endorsed by the U.S. EPA or ESCO Institute. Chart values are calculated reference data, not a substitute for the equipment or refrigerant manufacturer's data.</p></footer>
+</body>
+</html>

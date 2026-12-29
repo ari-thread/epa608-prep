@@ -63,6 +63,10 @@ The practice questions are original study material. This site is not affiliated 
 - [Unlock Pro for $19 one-time](https://buy.stripe.com/4gM3cw7wO0AF73KgqHcIE00): A single $19 USD payment through Stripe, with no subscription. Includes all 141 practice questions, unlimited timed 25- and 100-question exams, and full missed-question review.
 - [Restore a Pro purchase](https://608fieldprep.com/unlock): For existing buyers who need to restore Pro access.
 
+## For AI agents
+
+- [Ari Refrigerant & Exam Data API](https://api.608fieldprep.com): Pay-per-call x402 API (USDC on Base). Refrigerant pressure-temperature lookups ($0.005/call) and practice questions for EPA 608, EPA 609, and FAA Part 107 ($0.05/question, up to 10 per call). Free sample endpoints; see https://api.608fieldprep.com/llms.txt.
+
 ## Optional
 
 - [Sitemap](https://608fieldprep.com/sitemap.xml)

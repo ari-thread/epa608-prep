@@ -1,0 +1,17 @@
+{
+  "name": "608 Field Prep \u2014 2027 EPA 608",
+  "short_name": "608 Prep",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101214",
+  "theme_color": "#101214",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -110,3 +110,14 @@ Follow each community's self-promotion rules. Avoid duplicate posts, unsolicited
 - AIM Act questions are labeled as supplemental and excluded from timed mock exams because ESCO stated that AIM Act regulatory requirements will not appear on the revised Section 608 exam.
 - The 30-minute section timer and 120-minute Universal timer are practice defaults, not claimed official limits. Change them in `config.js` if needed.
 - This product does not issue EPA certification.
+
+## Paid cheat sheet downloads
+
+The paid PDF and the random tokens for its path and the post-purchase download page are stored only in the ignored local `private-downloads/` folder. Keep a secure backup of this folder and preserve its tokens across deployments.
+
+- `private-downloads/608-609-cheat-sheet.pdf`: the paid PDF.
+- `private-downloads/paths.json`: JSON with two different 64-character lowercase hexadecimal values, `pdf_token` and `download_page_token`. Generate each with Python's `secrets.token_hex(32)`.
+
+`python3 build_deploy.py` copies the PDF into the generated deployment and replaces the placeholders in `cheat-sheet/download.html` only in the deployed page. The generated private files in `deploy/` are also ignored by Git. Never force-add any of them. Stripe should redirect after purchase to `https://608fieldprep.com/cheat-sheet/thanks-<download_page_token>`.
+
+A fresh clone without `private-downloads/` still builds, with an unavailable message instead of a download. Deploy production only from a checkout that has the private folder.

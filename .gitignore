@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+/private-downloads/
+/deploy/cheat-sheet/d-*/
+/deploy/cheat-sheet/thanks-*
+/deploy/cheat-sheet/download.html

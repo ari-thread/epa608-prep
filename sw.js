@@ -1,5 +1,5 @@
 /* Network-first caching keeps deployed content fresh and allows offline study. */
-const CACHE = "epa608-v4";
+const CACHE = "epa608-v5";
 const ASSETS = [
   "./",
   "./index.html",

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refrigerant Pressure-Temperature Chart Basics for EPA 608 | 608 Field Prep</title>
+<meta name="description" content="Learn to read a refrigerant PT chart: saturation temperature, psig vs. psia, vacuum units, superheat, subcooling, temperature glide, and EPA pressure classes.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101214">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Refrigerant Pressure-Temperature Chart Basics for EPA 608 | 608 Field Prep">
+<meta property="og:description" content="Learn to read a refrigerant PT chart: saturation temperature, psig vs. psia, vacuum units, superheat, subcooling, temperature glide, and EPA pressure classes.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Refrigerant pressure-temperature basics",
+   "description": "Learn to read a refrigerant PT chart: saturation temperature, psig vs. psia, vacuum units, superheat, subcooling, temperature glide, and EPA pressure classes.",
+   "mainEntityOfPage": "https://epa608-prep-9sv.pages.dev/refrigerant-pressure-temperature",
+   "url": "https://epa608-prep-9sv.pages.dev/refrigerant-pressure-temperature",
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Organization",
+    "name": "608 Field Prep",
+    "url": "https://epa608-prep-9sv.pages.dev/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "608 Field Prep",
+    "url": "https://epa608-prep-9sv.pages.dev/"
+   },
+   "citation": [
+    "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.152",
+    "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.154",
+    "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.156"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the difference between psig and psia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Psig is gauge pressure relative to atmospheric pressure. Psia is absolute pressure relative to a perfect vacuum. At standard atmospheric pressure, psia is approximately psig plus 14.7."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate superheat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Convert the suction pressure to a saturation temperature using the refrigerant's PT chart, then subtract that saturation temperature from the measured vapor temperature. For a zeotropic blend, use the dew point."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you calculate subcooling?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Convert the high-side pressure to a saturation temperature and subtract the measured liquid temperature. For a zeotropic blend, use the bubble point."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "608 Field Prep",
+     "item": "https://epa608-prep-9sv.pages.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Refrigerant pressure-temperature basics",
+     "item": "https://epa608-prep-9sv.pages.dev/refrigerant-pressure-temperature"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<!-- canonical --><link rel="canonical" href="https://epa608-prep-9sv.pages.dev/refrigerant-pressure-temperature"><meta property="og:url" content="https://epa608-prep-9sv.pages.dev/refrigerant-pressure-temperature"><!-- /canonical -->
+</head>
+<body>
+<header class="topbar"><div class="top-inner" style="padding-bottom:10px"><a class="brand" href="./index.html"><span class="brand-mark">608</span><span>FIELD PREP</span></a><a class="btn small" href="./index.html#reference">Cheat sheet</a></div></header>
+<main class="guide">
+<p class="kicker">2027 EPA 608 study guide</p>
+<h1>Refrigerant pressure-temperature basics</h1>
+<p class="lede">A pressure-temperature (PT) chart connects a refrigerant's pressure to its saturation temperature. Use it to understand where refrigerant boils, where it condenses, and how to tell recovery pressure units apart.</p>
+<div class="actions"><a class="btn primary" href="./index.html?practice=core">Start free Core practice →</a><a class="btn" href="./index.html#reference">Open full cheat sheet</a></div>
+<section><h2>Saturation: one pressure, one boiling point</h2>
+<p>The temperature at which a liquid boils depends on the pressure above it. Water boils at about 212 °F (100 °C) at standard atmospheric pressure and at a lower temperature when the pressure is reduced. Refrigerants behave the same way.</p>
+<p>When a pure refrigerant's liquid and vapor exist together in equilibrium, it is <strong>saturated</strong>. Higher pressure means a higher saturation temperature; lower pressure means a lower saturation temperature. Each refrigerant has its own PT values, so always use the column for the refrigerant named on the equipment label.</p></section>
+
+<section><h2>The four main parts of the refrigeration cycle</h2>
+<ol>
+<li><strong>Evaporator:</strong> Low-pressure liquid refrigerant absorbs heat and boils into vapor.</li>
+<li><strong>Compressor:</strong> The compressor raises the pressure and temperature of the vapor.</li>
+<li><strong>Condenser:</strong> High-pressure vapor releases heat and condenses into liquid.</li>
+<li><strong>Metering device:</strong> The expansion valve or other metering device drops the pressure of the liquid before it returns to the evaporator.</li>
+</ol></section>
+
+<section><h2>Pressure and vacuum units</h2>
+<div class="table-wrap"><table><caption>Common pressure units</caption><thead><tr><th scope="col">Unit</th><th scope="col">What it measures</th></tr></thead><tbody><tr><th scope="row">psig</th><td>Gauge pressure, measured relative to the surrounding atmosphere. A gauge open to the air reads 0 psig.</td></tr><tr><th scope="row">psia</th><td>Absolute pressure, measured from a perfect vacuum. At standard atmospheric pressure, psia is approximately psig + 14.7.</td></tr><tr><th scope="row">in Hg vacuum</th><td>How far below atmospheric pressure the reading is. A larger number means a deeper vacuum.</td></tr><tr><th scope="row">mm Hg absolute</th><td>Absolute pressure above a perfect vacuum. A smaller number means a deeper vacuum.</td></tr><tr><th scope="row">microns</th><td>A unit used for deep vacuums during dehydration. One micron is one-thousandth of a millimeter of mercury.</td></tr></tbody></table></div>
+<p>Standard atmospheric pressure is 760 mm Hg, about 29.92 in Hg or 14.7 psia. The Section 608 evacuation table uses 29.9 inches Hg for standard atmospheric pressure.</p>
+<p><strong>Compare two readings:</strong> 10 in Hg vacuum means 10 inches below atmospheric pressure, or roughly 29.9 − 10 = 19.9 in Hg absolute. By contrast, the <a href="./epa-608-evacuation-requirements.html">low-pressure recovery requirement</a> of 25 mm Hg absolute leaves only 25 mm Hg, or 25,000 microns, of absolute pressure. That is a much deeper vacuum.</p></section>
+
+<section><h2>EPA pressure classifications</h2>
+<p>40 CFR §82.152 classifies appliances using the refrigerant's liquid phase saturation pressure at 104 °F. These values are in <strong>psia</strong>, not psig.</p>
+<div class="table-wrap"><table><caption>Appliance pressure classes at 104 °F</caption><thead><tr><th scope="col">Class</th><th scope="col">Definition</th><th scope="col">Examples listed in §82.152</th></tr></thead><tbody><tr><th scope="row">Low-pressure</th><td>Below 45 psia</td><td>R-11, R-123, R-113, R-245fa</td></tr><tr><th scope="row">Medium-pressure</th><td>Between 45 and 170 psia</td><td>R-114, R-124, R-12, R-134a, R-500</td></tr><tr><th scope="row">High-pressure</th><td>Between 170 and 355 psia</td><td>R-22, R-407A, R-407C, R-410A, R-502</td></tr><tr><th scope="row">Very high-pressure</th><td>Critical temperature below 104 °F, or liquid phase saturation pressure above 355 psia</td><td>R-13, R-23, R-503, R-508A, R-508B</td></tr></tbody></table></div>
+<p>Low-, medium-, and high-pressure classifications determine both the <a href="./epa-608-evacuation-requirements.html">required recovery level</a> and, for most appliances, whether you need <a href="./type-2-practice.html">Type II</a> or <a href="./type-3-practice.html">Type III</a> certification. The examples above are not a complete list; check the refrigerant data for newer refrigerants.</p></section>
+
+<section><h2>Superheat and subcooling</h2>
+<p><strong>Superheat</strong> is how far a vapor's temperature is above its saturation temperature. <strong>Subcooling</strong> is how far a liquid's temperature is below its saturation temperature.</p>
+<ul>
+<li>Superheat = actual vapor temperature − saturation temperature.</li>
+<li>Subcooling = saturation temperature − actual liquid temperature.</li>
+</ul>
+<p>The following numbers are illustrative and do not represent a specific refrigerant:</p>
+<ol>
+<li>Identify the refrigerant from the nameplate.</li>
+<li>Measure suction pressure and find the corresponding saturation temperature on that refrigerant's chart. Suppose it is 40 °F.</li>
+<li>Measure the suction line temperature. If it is 52 °F, superheat is 52 − 40 = <strong>12 °F</strong>.</li>
+<li>On the high side, suppose the pressure corresponds to a saturation temperature of 105 °F and the liquid line measures 95 °F. Subcooling is 105 − 95 = <strong>10 °F</strong>.</li>
+</ol>
+<p>A pressure reading alone does not give superheat or subcooling. You also need a temperature measurement. Follow the equipment manufacturer's instructions for charging and diagnosis.</p></section>
+
+<section><h2>Temperature glide in refrigerant blends</h2>
+<p>A pure refrigerant changes between liquid and vapor at a constant temperature if pressure stays constant. Many zeotropic blends, which are identified by 400-series numbers such as R-407C and R-454B, change temperature while they evaporate or condense. This change is called <strong>temperature glide</strong>.</p>
+<ul>
+<li><strong>Bubble point:</strong> the condition where liquid begins to boil. Use it to calculate subcooling.</li>
+<li><strong>Dew point:</strong> the condition where vapor begins to condense. Use it to calculate superheat.</li>
+</ul>
+<p>Because the components of a zeotropic blend can vaporize at different rates, follow the cylinder and equipment instructions on withdrawing the blend as liquid. See the <a href="./a2l-refrigerants.html">A2L refrigerants guide</a>.</p></section>
+
+<section><h2>Why pressure matters for leaks and moisture</h2>
+<p>In many <a href="./type-3-practice.html">low-pressure chillers</a>, part of the system runs below atmospheric pressure. A leak there lets outside air and moisture enter. In a system above atmospheric pressure, a leak lets refrigerant escape.</p>
+<p>Lowering system pressure also lowers the boiling point of any water left inside. That is why technicians use a deep vacuum to dehydrate a system after recovering the refrigerant. Never start that step with regulated refrigerant still in the appliance: releasing it through the vacuum pump would violate the venting prohibition in 40 CFR §82.154(a).</p></section>
+
+<section><h2>Check your understanding</h2>
+<p>These are original practice questions written by 608 Field Prep. They are not questions from the EPA test bank. Choose an answer before opening the explanation.</p>
+<div class="practice-q"><h3>1. A gauge reads 100 psig at standard atmospheric pressure. What is the approximate absolute pressure?</h3><p class="muted">Pressure units</p><ol type="A"><li>85.3 psia</li><li>100 psia</li><li>114.7 psia</li><li>129.9 psia</li></ol><details><summary>Show answer</summary><p><strong>C. 114.7 psia</strong> Add atmospheric pressure: 100 + 14.7 = 114.7 psia.</p></details></div>
+<div class="practice-q"><h3>2. Suction pressure corresponds to a saturation temperature of 38 °F. The suction line is 48 °F. What is the superheat?</h3><p class="muted">Superheat</p><ol type="A"><li>10 °F</li><li>38 °F</li><li>48 °F</li><li>86 °F</li></ol><details><summary>Show answer</summary><p><strong>A. 10 °F</strong> Superheat is actual vapor temperature minus saturation temperature: 48 − 38 = 10 °F.</p></details></div>
+<div class="practice-q"><h3>3. Which reading represents the deepest vacuum?</h3><p class="muted">Vacuum</p><ol type="A"><li>0 psig</li><li>10 in Hg vacuum</li><li>25 mm Hg absolute</li><li>15 in Hg vacuum</li></ol><details><summary>Show answer</summary><p><strong>C. 25 mm Hg absolute</strong> 25 mm Hg absolute is about 1 inch of mercury absolute, very close to a perfect vacuum compared with the other readings.</p></details></div>
+</section>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What is the difference between psig and psia?</summary><p>Psig is gauge pressure relative to atmospheric pressure. Psia is absolute pressure relative to a perfect vacuum. At standard atmospheric pressure, psia is approximately psig plus 14.7.</p></details><details><summary>How do you calculate superheat?</summary><p>Convert the suction pressure to a saturation temperature using the refrigerant&#x27;s PT chart, then subtract that saturation temperature from the measured vapor temperature. For a zeotropic blend, use the dew point.</p></details><details><summary>How do you calculate subcooling?</summary><p>Convert the high-side pressure to a saturation temperature and subtract the measured liquid temperature. For a zeotropic blend, use the bubble point.</p></details></section>
+<section><h2>Want more practice?</h2><p>You can start with these free guides and practice questions. If you want the full question bank, timed exams, and complete review of missed questions, <a href="https://buy.stripe.com/4gM3cw7wO0AF73KgqHcIE00">Pro is available for a one-time $19 payment</a>.</p></section>
+<section><h2>More study guides</h2><ul><li><a href="./epa-608-practice-test.html">Free EPA 608 practice test with answers</a></li><li><a href="./epa-608-universal-study-guide.html">EPA 608 Universal study guide</a></li><li><a href="./epa-608-evacuation-requirements.html">EPA 608 recovery and evacuation levels</a></li><li><a href="./epa-608-exam-2027.html">2027 EPA 608 exam changes and A2Ls</a></li><li><a href="./epa-608-leak-repair.html">EPA 608 leak repair requirements</a></li></ul><h3>Practice by section</h3><ul><li><a href="./core-practice.html">EPA 608 Core</a></li><li><a href="./type-1-practice.html">EPA 608 Type I</a></li><li><a href="./type-2-practice.html">EPA 608 Type II</a></li><li><a href="./type-3-practice.html">EPA 608 Type III</a></li><li><a href="./a2l-refrigerants.html">A2L refrigerants</a></li></ul></section>
+<section><h2>Sources</h2><p class="muted">Checked December 29, 2026. Regulations can change; consult the official text for compliance decisions.</p><ul><li><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.152" rel="noopener">40 CFR §82.152</a></li><li><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.154" rel="noopener">40 CFR §82.154</a></li><li><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.156" rel="noopener">40 CFR §82.156</a></li></ul></section>
+</main>
+<footer class="footer"><p>Independent study material. Not affiliated with or endorsed by the U.S. EPA or ESCO Institute.</p></footer>
+</body>
+</html>

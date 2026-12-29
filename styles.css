@@ -309,3 +309,9 @@ dialog::backdrop { background: rgba(0,0,0,.75); }
   .main-nav button { flex: 0 0 auto; padding: 10px 3px; font-size: .78rem; }
   .review-count { min-width: 15px; padding: 0 3px; margin-left: 1px; }
 }
+
+.guide .practice-q { border: 1px solid var(--line); background: var(--panel); padding: 16px; margin: 16px 0; border-radius: 3px; }
+.guide .practice-q ol { list-style: upper-alpha; }
+.guide .practice-q summary { cursor: pointer; color: var(--accent); font-weight: 650; }
+.guide .practice-q details p { margin: 10px 0 0; }
+.guide td, .guide th { overflow-wrap: anywhere; }

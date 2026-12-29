@@ -1,0 +1,33 @@
+# 608 Field Prep
+
+> 608 Field Prep is an independent study site for the U.S. EPA Section 608 refrigerant technician certification exam, covering Core, Type I, Type II, Type III, Universal, and A2L refrigerants. It offers free study guides and practice questions, plus an optional Pro unlock.
+
+The practice questions are original study material. This site is not affiliated with or endorsed by the U.S. EPA or ESCO Institute and does not issue certification.
+
+## Study app
+
+- [608 Field Prep app](https://epa608-prep-9sv.pages.dev/): Free 20-question diagnostic, 10 practice questions in each certification section, and a full printable cheat sheet.
+- [Cheat sheet](https://epa608-prep-9sv.pages.dev/#reference): Free reference covering recovery levels, leak rules, and refrigerant information.
+
+## Free study pages
+
+- [Free EPA 608 practice test with answers](https://epa608-prep-9sv.pages.dev/epa-608-practice-test): Take a free EPA 608 practice test covering Core, Type I, Type II, and Type III. Twelve original questions with answers explained using current federal rules.
+- [EPA 608 Universal study guide](https://epa608-prep-9sv.pages.dev/epa-608-universal-study-guide): A free EPA 608 Universal study guide: certification types, 100-question exam format, passing score, proctoring rules, and a step-by-step study plan.
+- [EPA 608 recovery requirements and evacuation levels](https://epa608-prep-9sv.pages.dev/epa-608-evacuation-requirements): EPA 608 required evacuation levels table from 40 CFR §82.156, with small appliance recovery rules, leak and minor-repair exceptions, and worked examples.
+- [Refrigerant pressure-temperature basics](https://epa608-prep-9sv.pages.dev/refrigerant-pressure-temperature): Learn to read a refrigerant PT chart: saturation temperature, psig vs. psia, vacuum units, superheat, subcooling, temperature glide, and EPA pressure classes.
+- [What's on the 2027 EPA 608 exam?](https://epa608-prep-9sv.pages.dev/epa-608-exam-2027): EPA's revised Section 608 exam adds A2L and A3 refrigerants. Learn what changed for 2027, what stayed the same, and whether existing certifications remain valid.
+- [EPA 608 leak repair requirements](https://epa608-prep-9sv.pages.dev/epa-608-leak-repair): Free guide to EPA 608 leak repair: 50-pound threshold, 10%, 20%, and 30% leak rates, repair deadlines, calculation examples, and the separate AIM Act rule.
+- [EPA 608 Core](https://epa608-prep-9sv.pages.dev/core-practice): Core topics required for every Section 608 certification.
+- [EPA 608 Type I](https://epa608-prep-9sv.pages.dev/type-1-practice): Type I certification for small appliances.
+- [EPA 608 Type II](https://epa608-prep-9sv.pages.dev/type-2-practice): Type II certification for medium-, high-, and very high-pressure appliances.
+- [EPA 608 Type III](https://epa608-prep-9sv.pages.dev/type-3-practice): Type III certification for low-pressure appliances.
+- [A2L refrigerants](https://epa608-prep-9sv.pages.dev/a2l-refrigerants): A2L refrigerant safety and handling.
+
+## Pro
+
+- [Unlock Pro for $19 one-time](https://buy.stripe.com/4gM3cw7wO0AF73KgqHcIE00): A single $19 USD payment through Stripe, with no subscription. Includes all 141 practice questions, unlimited timed 25- and 100-question exams, and full missed-question review.
+- [Restore a Pro purchase](https://epa608-prep-9sv.pages.dev/unlock): For existing buyers who need to restore Pro access.
+
+## Optional
+
+- [Sitemap](https://epa608-prep-9sv.pages.dev/sitemap.xml)

@@ -1,5 +1,5 @@
 /* Network-first caching keeps deployed content fresh and allows offline study. */
-const CACHE = "epa608-v2";
+const CACHE = "epa608-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -18,7 +18,13 @@ const ASSETS = [
   "./type-1-practice.html",
   "./type-2-practice.html",
   "./type-3-practice.html",
-  "./a2l-refrigerants.html"
+  "./a2l-refrigerants.html",
+  "./epa-608-practice-test.html",
+  "./epa-608-universal-study-guide.html",
+  "./epa-608-evacuation-requirements.html",
+  "./refrigerant-pressure-temperature.html",
+  "./epa-608-exam-2027.html",
+  "./epa-608-leak-repair.html"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

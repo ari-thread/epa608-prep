@@ -12,6 +12,20 @@ const publicCheatSheetPaths = new Set([
   "/cheat-sheet/preview-2.png",
 ]);
 
+// Retired paths are rejected before accessing assets or cached copies.
+const retiredCheatSheetSegments = new Set([
+  "e06aa80b6ba21e2b12153d6f28f21dcb5298f6e7df68093bb520ce947d8798ae",
+  "eeaa183512d467fb9fa2c522af3be91796d20d9b0e8e4cbc951c1f25baa71996",
+  "5b491cf55a819ae5dcccec800d2a541c867e3a2669c88930eee5f8fd2533cf5a"
+]);
+
+async function isRetired(path) {
+  const segment = path.split("/")[2] || "";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(segment));
+  const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+  return retiredCheatSheetSegments.has(hex);
+}
+
 function notFound() {
   return new Response("Not found", {
     status: 404,
@@ -65,6 +79,8 @@ export async function onRequest(context) {
 
   // Pages serves the homepage with status 200 for missing assets.
   // Convert that fallback into a real 404 for private cheat sheet paths.
+  if (await isRetired(path)) return notFound();
+
   const isPdf = /^\/cheat-sheet\/d-[A-Za-z0-9_-]+\/[^/]+\.pdf$/.test(path);
   const isPage = /^\/cheat-sheet\/(?:thanks-[A-Za-z0-9_-]+|download)(?:\.html)?$/.test(path);
   if (!isPdf && !isPage) return notFound();

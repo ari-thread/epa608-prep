@@ -23,6 +23,14 @@ The practice questions are original study material. This site is not affiliated 
 - [EPA 608 Type III](https://608fieldprep.com/type-3-practice): Type III certification for low-pressure appliances.
 - [A2L refrigerants](https://608fieldprep.com/a2l-refrigerants): A2L refrigerant safety and handling.
 
+## EPA 609 (motor vehicle A/C) prep
+
+- [609 Field Prep app](https://608fieldprep.com/609/): Free EPA Section 609 practice for motor vehicle air conditioning (MVAC) certification, with 25 free questions, a 10-question diagnostic, and a printable cheat sheet. 609 Pro ($9 one-time) unlocks all 105 questions, timed practice exams, and missed-question review.
+- [Free EPA 609 practice test with answers](https://608fieldprep.com/609/epa-609-practice-test): Twelve original EPA 609 practice questions with explained, sourced answers.
+- [EPA 609 study guide](https://608fieldprep.com/609/epa-609-study-guide): Who must be certified, approved equipment standards, recovery and venting rules, shop records, sales rules, and SNAP refrigerants.
+- [R-1234yf service guide](https://608fieldprep.com/609/r-1234yf-service): R-1234yf flammability, SAE J2843, J2851, and J3030 equipment, fittings, and Section 609 rules.
+- [Sources](https://608fieldprep.com/609/sources): Official EPA and eCFR sources used for the 609 material.
+
 ## Pro
 
 - [Unlock Pro for $19 one-time](https://buy.stripe.com/4gM3cw7wO0AF73KgqHcIE00): A single $19 USD payment through Stripe, with no subscription. Includes all 141 practice questions, unlimited timed 25- and 100-question exams, and full missed-question review.

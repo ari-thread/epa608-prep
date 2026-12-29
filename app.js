@@ -486,7 +486,7 @@
     const body = document.getElementById("unlock-body");
     if (isPro()) {
       body.innerHTML = '<p class="kicker">PRO ACTIVE</p><h2 id="unlock-title">Pro is unlocked</h2><p>' +
-        (state.license.provider === "demo" ? "You are using the local preview key." : "Your license is saved in this browser.") + '</p><div class="actions"><button class="btn primary" data-action="close-unlock">Continue studying</button><button class="btn" data-action="deactivate">Remove license from this browser</button></div>';
+        (state.license.provider === "demo" ? "You are using the local preview key." : "Your license is saved in this browser.") + '</p><div class="actions"><button class="btn primary" data-action="close-unlock">Continue studying</button><button class="btn" data-action="deactivate">Remove license from this browser</button></div><a class="btn wide restore-link" href="./unlock.html#restore">Restore purchase on this device</a>';
     } else {
       body.innerHTML = '<p class="kicker">PRO · ONE-TIME PURCHASE</p><h2 id="unlock-title">Unlock the full exam prep</h2>' +
         (message ? '<p>' + esc(message) + '</p>' : "") +
@@ -495,7 +495,7 @@
           '<a class="btn primary wide" href="' + esc(checkout) + '">Buy Pro for $' + CFG.price + ' →</a>' :
           '<a class="btn primary wide" href="' + esc(checkout) + '" target="_blank" rel="noopener noreferrer">Buy Pro for $' + CFG.price + ' ↗</a>') :
           '<div class="notice">Checkout is not available yet. The free diagnostic, practice questions, drills, and cheat sheet are still open.</div>') +
-        (p.provider === "stripe" ? '<p class="fine"><a href="./unlock.html">Already purchased? Restore Pro access</a></p>' : "") +
+        (p.provider === "stripe" ? '<a class="btn wide restore-link" href="./unlock.html#restore">Already purchased? Restore purchase on this device</a>' : "") +
         (p.provider === "stripe" && !L.demoAllowed(CFG, location) ? "" : '<form id="license-form"><label for="license-key">Already purchased? Enter your license key</label><div class="license-row"><input id="license-key" name="license" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="License key"><button class="btn" type="submit">Activate</button></div><p id="license-msg" class="license-msg" role="status"></p></form>') +
         (L.demoAllowed(CFG, location) ? '<p class="fine">Local preview is enabled. Use the demo key listed in LAUNCH_GUIDE.md.</p>' : "");
     }
@@ -579,16 +579,9 @@
       }
       case "print": refFilter = ""; render(); window.print(); break;
       case "unlock": {
-        const p = L.providerConfig(CFG);
-        const checkout = L.safeUrl(p.checkoutUrl);
-        if (p.provider === "stripe" && checkout && !isPro() && !L.demoAllowed(CFG, location)) {
-          if (t.tagName === "A" && t.getAttribute("href") === checkout) break;
-          e.preventDefault();
-          window.location.assign(checkout);
-        } else {
-          if (t.tagName === "A") e.preventDefault();
-          openUnlock();
-        }
+        // Show the upgrade screen so returning buyers can restore instead of paying again.
+        e.preventDefault();
+        openUnlock();
         break;
       }
       case "close-unlock": dialog.close(); break;
@@ -671,21 +664,25 @@
   window.addEventListener("hashchange", route);
   route();
 
-  // Recheck purchased licenses at most once a day when online. Keep offline access
-  // if the network is unavailable; remove access only if the provider rejects it.
-  if (state.license && state.license.provider !== "demo" && Date.now() - state.license.verifiedAt > C.DAY && navigator.onLine) {
-    L.verify(state.license.key, CFG, { recheck: true }).then(res => {
-      if (res.ok) { state.license = res.license; save(); }
-      else if (res.invalid) {
-        state.license = null;
-        if (state.session && state.session.items.some(i => !FREE.has(i.id))) state.session = null;
-        save();
-        if (view !== "session" || !state.session) go(view === "session" ? "home" : view);
-      }
-    });
-  }
-
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   }
+
+  // Recheck purchased licenses at most once a day when online. Keep offline access
+  // if the network is unavailable; remove access only if the server rejects it.
+  L.watch({
+    cfg: CFG,
+    get: () => state.license,
+    set: lic => {
+      const wasPro = isPro();
+      state.license = lic;
+      if (!lic && state.session && state.session.items.some(i => !FREE.has(i.id))) state.session = null;
+      save();
+      if (wasPro !== isPro()) {
+        if (!isPro() && view === "session" && !state.session) go("home");
+        else render();
+      }
+    }
+  });
+
 })();

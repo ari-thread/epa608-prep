@@ -191,6 +191,7 @@ const localStorage = {
   setItem: (k,v) => { if(failStorage) throw new Error('storage unavailable'); data.set(k,String(v)); }
 };
 const tick = () => new Promise(r => setImmediate(r));
+const mock=require('./license_test_mock.js')({cs_live_Example123:'prod_VtsrgnrRVjAo9d'});
 
 function page(url) {
   const elements = {};
@@ -217,22 +218,23 @@ function page(url) {
     }
     return elements[id];
   }
+  el('main').dataset={store:STORE,productName:'Pro'};
   const document = {
     getElementById:el, querySelector:s=>el(s), querySelectorAll:()=>[],
     body:el('body'), addEventListener:(k,f)=>{docEvents[k]=f;}
   };
   const window = {
-    location, localStorage, URL, URLSearchParams, AbortController,
+    location, localStorage, URL, URLSearchParams, atob, TextDecoder, AbortController,
     addEventListener:(k,f)=>{(winEvents[k] ||= []).push(f);},
     navigator:{onLine:true}, scrollTo(){},
-    fetch:()=>{throw new Error('Unexpected network request');}
+    fetch:mock.fetch
   };
   const context = {
     window, document, location, localStorage, navigator:window.navigator,
-    URL, URLSearchParams, AbortController, console,
+    URL, URLSearchParams, atob, TextDecoder, AbortController, console,
     history:{replaceState(_,__,u){loc=new URL(u,loc);},pushState(_,__,u){loc=new URL(u,loc);}},
     setTimeout:()=>0, clearTimeout(){}, setInterval(){},
-    fetch:window.fetch
+    fetch:mock.fetch
   };
   window.window=window;
   vm.createContext(context);
@@ -267,10 +269,19 @@ const saved=()=>JSON.parse(localStorage.getItem(STORE)||'null');
   assert(checkout.startsWith('https://buy.stripe.com/'));
   assert(fs.readFileSync('index.html','utf8').includes('href="'+checkout+'" data-action="unlock"'));
   assert.equal(p.el('pro-button').getAttribute('href'),checkout);
-  assert.equal(p.click(true).prevented,false);
-  assert.equal(p.el('unlock').open,false);
+  assert.equal(p.click(true).prevented,true);
+  assert.equal(p.el('unlock').open,true);
+  assert(p.el('unlock-body').innerHTML.includes(checkout));
+  assert(p.el('unlock-body').innerHTML.includes('unlock.html#restore'));
+  p.el('unlock').close();
   p.click(false);
-  assert.equal(p.location.assigned,checkout);
+  assert.equal(p.el('unlock').open,true);
+  assert.equal(p.location.assigned,undefined);
+
+  const fake=page(base+'unlock.html?session_id=cs_live_Fake123');
+  await tick();
+  assert.equal(saved(),null);
+  assert.notEqual(fake.el('unlock-heading').textContent,'Pro is unlocked');
 
   for(const suffix of ['', '?session_id=', '?session_id=cs_', '?session_id=invalid',
       '?session_id={CHECKOUT_SESSION_ID}', '?session_id='+encodeURIComponent('cs_abc<script>')]) {
@@ -286,7 +297,9 @@ const saved=()=>JSON.parse(localStorage.getItem(STORE)||'null');
   const u=page(base+'unlock.html?session_id=cs_live_Example123');
   await tick();
   assert.equal(saved().license.provider,'stripe');
-  assert.equal(saved().license.key,'cs_live_Example123');
+  assert.equal(saved().license.token,mock.token(cfg.stripe.productId));
+  assert.equal(saved().license.checkoutCode,'cs_live_Example123');
+  assert.equal(saved().license.key,undefined);
   assert.equal(saved().history[0].title,'Earlier diagnostic');
   assert.equal(u.el('unlock-heading').textContent,'Pro is unlocked');
   assert.equal(u.location.search,'');
@@ -299,16 +312,37 @@ const saved=()=>JSON.parse(localStorage.getItem(STORE)||'null');
 
   const L=p.window.EPA_LICENSE, remote={protocol:'https:',hostname:'prep.example.org'};
   assert(L.storedLicenseValid(saved().license,cfg,remote));
-  assert((await L.verify(saved().license.key,cfg,{location:remote,recheck:true,fetch:()=>{throw Error('offline');}})).ok);
+  const offline=await L.checkLicense(saved().license,cfg,{location:remote,fetch:()=>{throw Error('offline');}});
+  assert(!offline.ok && offline.network && !offline.invalid);
+  assert(!L.storedLicenseValid({provider:'stripe',key:'cs_live_Example123',productId:cfg.stripe.productId,verifiedAt:Date.now()},cfg,remote));
+  mock.state.offline=true;
+  p=page(base+'index.html'); await tick();
+  assert.equal(p.el('pro-button').textContent,'Pro active');
+  mock.state.offline=false;
+  mock.state.revoked=true;
+  p=page(base+'index.html'); await tick();
+  assert.notEqual(p.el('pro-button').textContent,'Pro active');
+  assert.equal(saved().license,null);
+  mock.state.revoked=false;
   const other=JSON.parse(JSON.stringify(cfg)); other.stripe.productId='prod_other';
   assert(!L.storedLicenseValid(saved().license,other,remote));
 
   data.clear();
   const restore=page(base+'unlock.html');
-  restore.el('restore-code').value=base+'unlock.html?session_id=cs_live_Example123';
-  restore.el('restore-form').events.submit({preventDefault(){}});
-  await tick();
-  assert.equal(saved().license.key,'cs_live_Example123');
+  restore.el('restore-email').value='buyer@example.com';
+  restore.el('restore-last4').value='0000';
+  await restore.el('email-restore-form').events.submit({preventDefault(){}});
+  assert.equal(saved(),null);
+  restore.el('restore-last4').value='4242';
+  await restore.el('email-restore-form').events.submit({preventDefault(){}});
+  assert.equal(saved().license.token,mock.token(cfg.stripe.productId));
+
+  data.clear();
+  const codeRestore=page(base+'unlock.html');
+  codeRestore.el('restore-code-email').value='buyer@example.com';
+  codeRestore.el('restore-code').value=base+'unlock.html?session_id=cs_live_Example123';
+  await codeRestore.el('restore-form').events.submit({preventDefault(){}});
+  assert.equal(saved().license.token,mock.token(cfg.stripe.productId));
 
   data.clear();
   failStorage=true;

@@ -27,13 +27,13 @@ Current configuration: `config.js` uses `provider: "stripe"`.
 - Payment Link: `plink_1Us56EIOhZqXcXBdwxhkjXTi`, https://buy.stripe.com/4gM3cw7wO0AF73KgqHcIE00
 - Mode: live, in the owner's connected Stripe account.
 
-On the public site, **Unlock Pro** opens the Stripe Payment Link in the same tab. Locally, it opens a dialog with both the purchase link and the offline preview key. Keep the local preview setting unchanged.
+On the public site, **Unlock Pro** opens a dialog with the Stripe Payment Link and a link to restore a purchase on this device. Locally, the dialog also offers the offline preview key. Keep the local preview setting unchanged.
 
-Stripe should redirect the buyer to `https://FINAL-SITE/unlock.html?session_id={CHECKOUT_SESSION_ID}`. That page reads the `cs_` session ID and saves Pro in the same browser's localStorage, preserving study progress. Buyers can save the checkout session code to restore access at `unlock.html`.
+Stripe should redirect the buyer to `https://FINAL-SITE/unlock.html?session_id={CHECKOUT_SESSION_ID}`. That page sends the `cs_` session ID to the license service at `https://license.608fieldprep.com`, which verifies the payment with Stripe and returns a signed license. The browser saves that license and preserves study progress. Buyers can restore on another device at `unlock.html` using their checkout email and the last 4 digits of their card, or their email and checkout code.
 
 Until the final hosting URL is known, the Payment Link uses Stripe's default confirmation page. **Do not share the payment link before setting the redirect**, because buyers would not be returned to the app automatically.
 
-The Stripe unlock is an honor system: the static page only checks the session ID format and cannot verify payment, refunds, or disputes with Stripe. Stripe issues no license keys. Automatic tax is not enabled on this Payment Link; the seller is responsible for any sales tax unless Managed Payments is activated.
+The license service (public repository `ari-thread/ari-license`) verifies payment, product, refunds, and disputes with Stripe. Previously verified licenses remain usable offline. Stripe issues no license keys. Automatic tax is not enabled on this Payment Link; the seller is responsible for any sales tax unless Managed Payments is activated.
 
 Never put secret payment API keys in these files. Stripe charges transaction fees when a sale occurs. The automated tests simulate the redirect and do not make a purchase.
 

@@ -31,9 +31,33 @@
 <p class="cs-price">$5 <span style="font-size:1rem;font-weight:400">one-time</span></p>
 <p>PDF, 2 pages, US Letter. Download right after checkout.</p>
 <p><a class="btn primary" href="https://buy.stripe.com/bJe7sM6sKgzD2NufmDcIE02" rel="noopener">Buy the cheat sheet · $5</a></p>
+<p><a href="./#restore">Already purchased? Download again</a></p>
 <p style="font-size:.9rem;color:var(--muted)">Secure checkout by Stripe. Digital download, so please save the file after purchase.</p>
 </div>
 </div>
+<section id="restore" class="restore-panel" aria-labelledby="restore-heading">
+<h2 id="restore-heading">Restore purchase on this device</h2>
+<p>Already bought the cheat sheet? Enter the email you used at checkout and the last 4 digits of the card you paid with to download the PDF again.</p>
+<form id="cs-restore" class="restore-form">
+<label for="cs-email">Checkout email</label>
+<input id="cs-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="320" required>
+<label for="cs-last4">Last 4 digits of your card</label>
+<input id="cs-last4" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" minlength="4" maxlength="4" placeholder="1234" required>
+<button class="btn primary" type="submit">Download my PDF</button>
+</form>
+<details class="restore-alternative">
+<summary>Didn't pay by card, or have a checkout code?</summary>
+<p>Enter your checkout email and the private checkout code saved from the download page after your purchase.</p>
+<form id="cs-code-restore" class="restore-form">
+<label for="cs-code-email">Checkout email</label>
+<input id="cs-code-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="320" required>
+<label for="cs-code">Checkout code or return link</label>
+<input id="cs-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+<button class="btn" type="submit">Download with checkout code</button>
+</form>
+</details>
+<p id="cs-restore-status" class="license-msg" role="status"></p>
+</section>
 <section>
 <h2>What's on it</h2>
 <ul>
@@ -47,7 +71,7 @@
 <h3>Do I need this to pass?</h3>
 <p>No. The free study guides, practice questions, and the free cheat sheet in the app cover the same material. This is for people who want a tidy printed copy of both exams.</p>
 <h3>How do I get the file?</h3>
-<p>After paying through Stripe, you are sent to a download page with the PDF.</p>
+<p>After paying through Stripe, you are sent to a download page with the PDF. To download it again on any device, use Restore purchase on this device above.</p>
 <h3>Can I print it?</h3>
 <p>Yes. It is designed for US Letter paper and prints well in black and white.</p>
 </section>
@@ -61,5 +85,6 @@
 </ul></section>
 </main>
 <footer class="footer"><p>Independent study material. Not affiliated with or endorsed by the U.S. EPA or ESCO Institute. Regulations can change; check the current eCFR.</p></footer>
+<script src="./restore.js"></script>
 </body>
 </html>

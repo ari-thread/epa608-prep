@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://epa608-prep-9sv.pages.dev/sitemap.xml
+Sitemap: https://608fieldprep.com/sitemap.xml

@@ -28,7 +28,7 @@ Offering the material for free does not create an exception in these communities
 
 I made 608 Field Prep, a browser-based study site for the EPA Section 608 refrigerant certification exam. The exam question bank changes for 2027 to include more about newer refrigerants such as A2Ls.
 
-The free part includes 12 practice questions with explained answers, study guides for all four sections, and a table of required refrigerant recovery levels: https://epa608-prep-9sv.pages.dev/epa-608-practice-test
+The free part includes 12 practice questions with explained answers, study guides for all four sections, and a table of required refrigerant recovery levels: https://608fieldprep.com/epa-608-practice-test
 
 There's also an optional Pro unlock for a one-time $19 payment, which adds the full question bank and timed practice exams. It's an independent site and doesn't issue certification.
 
@@ -38,7 +38,7 @@ I'd appreciate feedback on whether the study pages are easy to read and navigate
 
 **Title:** My small study tool: 608 Field Prep for the EPA 608 exam
 
-I built a static web app for people studying for EPA Section 608 certification: https://epa608-prep-9sv.pages.dev/
+I built a static web app for people studying for EPA Section 608 certification: https://608fieldprep.com/
 
 It has a free diagnostic test, free practice questions for Core and Types I–III, and reference pages that cite the federal regulations. Pro costs $19 once and unlocks the remaining questions and timed exams.
 
@@ -48,7 +48,7 @@ I've started publishing longer free study pages to see whether search traffic re
 
 **Title:** Free EPA 608 recovery levels reference and practice questions
 
-I put together a reference page with the EPA 608 evacuation levels from 40 CFR §82.156, including small appliance recovery and the exceptions for leaks and non-major repairs: https://epa608-prep-9sv.pages.dev/epa-608-evacuation-requirements
+I put together a reference page with the EPA 608 evacuation levels from 40 CFR §82.156, including small appliance recovery and the exceptions for leaks and non-major repairs: https://608fieldprep.com/epa-608-evacuation-requirements
 
 For example, using newer recovery equipment, a high-pressure appliance under 200 lb is recovered to 0 psig, while one with 200 lb or more needs 10 in Hg vacuum. A low-pressure appliance needs 25 mm Hg absolute.
 

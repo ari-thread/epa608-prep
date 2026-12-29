@@ -18,4 +18,6 @@ files = [
 ]
 for name in files:
     shutil.copy2(root / name, out / name)
+# Wrangler automatically bundles functions/_middleware.js from the project root.
+# Keep it outside deploy/ so it runs as a Pages Function rather than a public asset.
 print("Public files copied to", out)

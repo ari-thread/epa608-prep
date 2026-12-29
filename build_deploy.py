@@ -14,7 +14,7 @@ files = [
     "manifest.webmanifest", "favicon.svg", "core-practice.html",
     "type-1-practice.html", "type-2-practice.html", "type-3-practice.html",
     "a2l-refrigerants.html",
-    "epa-608-practice-test.html", "epa-608-universal-study-guide.html", "epa-608-evacuation-requirements.html", "refrigerant-pressure-temperature.html", "epa-608-exam-2027.html", "epa-608-leak-repair.html", "llms.txt", "a34d354d5d44a5d859d2c61afaae97f1.txt"
+    "epa-608-practice-test.html", "epa-608-universal-study-guide.html", "epa-608-evacuation-requirements.html", "refrigerant-pressure-temperature.html", "epa-608-exam-2027.html", "epa-608-leak-repair.html", "llms.txt", "a34d354d5d44a5d859d2c61afaae97f1.txt", "google9a39828cd19982e6.html"
 ]
 for name in files:
     shutil.copy2(root / name, out / name)

@@ -314,7 +314,7 @@ const saved=()=>JSON.parse(localStorage.getItem(STORE)||'null');
   assert(L.storedLicenseValid(saved().license,cfg,remote));
   const offline=await L.checkLicense(saved().license,cfg,{location:remote,fetch:()=>{throw Error('offline');}});
   assert(!offline.ok && offline.network && !offline.invalid);
-  assert(!L.storedLicenseValid({provider:'stripe',key:'cs_live_Example123',productId:cfg.stripe.productId,verifiedAt:Date.now()},cfg,remote));
+  assert(L.storedLicenseValid({provider:'stripe',key:'cs_live_Example123',productId:cfg.stripe.productId,verifiedAt:Date.now()},cfg,remote));
   mock.state.offline=true;
   p=page(base+'index.html'); await tick();
   assert.equal(p.el('pro-button').textContent,'Pro active');

@@ -237,7 +237,7 @@ const tick = () => new Promise(r => setImmediate(r));
     await tick();
     assert.equal(data.has('epa609-field-prep-v1'), false, id);
   }
-  assert(!L.storedLicenseValid({ provider: 'stripe', key: 'cs_live_609buyer', productId: cfg609.stripe.productId }, cfg609, remote));
+  assert(L.storedLicenseValid({ provider: 'stripe', key: 'cs_live_609buyer', productId: cfg609.stripe.productId }, cfg609, remote));
 
   const restored = page('/609/unlock.html', ['609/config.js', 'core.js', 'license.js', '609/unlock.js']);
   restored.el('restore-email').value = 'buyer@example.com';

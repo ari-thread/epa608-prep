@@ -173,6 +173,11 @@ class Pages609Tests(unittest.TestCase):
 const assert = require('assert'), fs = require('fs'), vm = require('vm');
 const data = new Map();
 const localStorage = { getItem: k => data.has(k) ? data.get(k) : null, setItem: (k, v) => data.set(k, String(v)) };
+const mock = require('./license_test_mock.js')({
+  cs_live_608buyer: 'prod_VtsrgnrRVjAo9d',
+  cs_live_608again: 'prod_VtsrgnrRVjAo9d',
+  cs_live_609buyer: 'prod_VtvAaUCpAzSNlQ'
+});
 function page(path, files) {
   const elements = {};
   let loc = new URL('https://608fieldprep.com' + path);
@@ -184,10 +189,13 @@ function page(path, files) {
       events: {}, addEventListener(k, f){ this.events[k] = f; }, focus(){} };
     return elements[id];
   }
+  el('main').dataset = path.startsWith('/609/')
+    ? { store: 'epa609-field-prep-v1', productName: '609 Pro' }
+    : { store: 'epa608-field-prep-v1', productName: 'Pro' };
   const document = { getElementById: el, querySelector: s => el(s), querySelectorAll: () => [], body: el('body'), addEventListener(){} };
-  const context = { window: { location, localStorage, addEventListener(){}, navigator: { onLine: true }, fetch: () => { throw new Error('net'); } }, document, location, localStorage,
-    URL, URLSearchParams, console, history: { replaceState(_, __, u) { loc = new URL(u, loc); }, pushState(){} },
-    setTimeout: () => 0, clearTimeout(){}, setInterval(){}, fetch: () => { throw new Error('Unexpected network request'); } };
+  const context = { window: { location, localStorage, addEventListener(){}, navigator: { onLine: true }, fetch: mock.fetch }, document, location, localStorage,
+    URL, URLSearchParams, atob, TextDecoder, console, history: { replaceState(_, __, u) { loc = new URL(u, loc); }, pushState(){} },
+    setTimeout: () => 0, clearTimeout(){}, setInterval(){}, fetch: mock.fetch };
   context.window.window = context.window;
   vm.createContext(context);
   for (const f of files) vm.runInContext(fs.readFileSync(f, 'utf8'), context, { filename: f });
@@ -196,7 +204,8 @@ function page(path, files) {
 const tick = () => new Promise(r => setImmediate(r));
 (async () => {
   // A 608 purchase stored under the 608 key must not unlock 609.
-  data.set('epa608-field-prep-v1', JSON.stringify({ license: { provider: 'stripe', key: 'cs_live_608buyer', productId: 'prod_VtsrgnrRVjAo9d', verifiedAt: Date.now() } }));
+  const initial608 = { provider: 'stripe', token: mock.token('prod_VtsrgnrRVjAo9d'), productId: 'prod_VtsrgnrRVjAo9d', verifiedAt: Date.now() };
+  data.set('epa608-field-prep-v1', JSON.stringify({ license: initial608 }));
   let u = page('/609/unlock.html', ['609/config.js', 'core.js', 'license.js', '609/unlock.js']);
   await tick();
   assert.equal(data.has('epa609-field-prep-v1'), false);
@@ -206,10 +215,10 @@ const tick = () => new Promise(r => setImmediate(r));
   u = page('/609/unlock.html?session_id=cs_live_609buyer', ['609/config.js', 'core.js', 'license.js', '609/unlock.js']);
   await tick();
   const lic609 = JSON.parse(data.get('epa609-field-prep-v1')).license;
-  assert.equal(lic609.key, 'cs_live_609buyer');
+  assert.equal(lic609.token, mock.token('prod_VtvAaUCpAzSNlQ'));
   assert.equal(lic609.productId, 'prod_VtvAaUCpAzSNlQ');
   assert.equal(u.el('unlock-heading').textContent, '609 Pro is unlocked');
-  assert.equal(JSON.parse(data.get('epa608-field-prep-v1')).license.key, 'cs_live_608buyer');
+  assert.equal(JSON.parse(data.get('epa608-field-prep-v1')).license.token, initial608.token);
 
   // Stored licenses are only valid for their own product config.
   const L = u.window.EPA_LICENSE, remote = { protocol: 'https:', hostname: '608fieldprep.com' };
@@ -220,6 +229,21 @@ const tick = () => new Promise(r => setImmediate(r));
   const lic608 = JSON.parse(data.get('epa608-field-prep-v1')).license;
   assert(L.storedLicenseValid(lic608, cfg608, remote));
   assert(!L.storedLicenseValid(lic608, cfg609, remote));
+
+  // A well-formed but unpaid session, or a purchase for another product, does not unlock.
+  data.delete('epa609-field-prep-v1');
+  for (const id of ['cs_live_fake', 'cs_live_608buyer']) {
+    page('/609/unlock.html?session_id=' + id, ['609/config.js', 'core.js', 'license.js', '609/unlock.js']);
+    await tick();
+    assert.equal(data.has('epa609-field-prep-v1'), false, id);
+  }
+  assert(!L.storedLicenseValid({ provider: 'stripe', key: 'cs_live_609buyer', productId: cfg609.stripe.productId }, cfg609, remote));
+
+  const restored = page('/609/unlock.html', ['609/config.js', 'core.js', 'license.js', '609/unlock.js']);
+  restored.el('restore-email').value = 'buyer@example.com';
+  restored.el('restore-last4').value = '4242';
+  await restored.el('email-restore-form').events.submit({ preventDefault(){} });
+  assert.equal(JSON.parse(data.get('epa609-field-prep-v1')).license.productId, cfg609.stripe.productId);
 
   // Invalid session ids do not unlock.
   data.delete('epa609-field-prep-v1');

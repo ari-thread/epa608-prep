@@ -54,7 +54,7 @@ files = [
     "609/index.html", "609/app.js", "609/config.js", "609/questions.js", "609/reference.js",
     "609/unlock.html", "609/unlock.js", "609/epa-609-practice-test.html", "609/epa-609-study-guide.html",
     "609/r-1234yf-service.html", "609/sources.html", "609/SOURCES.md",
-    "pt.css", "pt-chart/index.html", "pt-chart/r-1234yf.html", "pt-chart/r-134a.html", "pt-chart/r-22.html", "pt-chart/r-290.html", "pt-chart/r-32.html", "pt-chart/r-404a.html", "pt-chart/r-407c.html", "pt-chart/r-410a.html", "pt-chart/r-448a.html", "pt-chart/r-449a.html", "pt-chart/r-454b.html", "pt-chart/r-513a.html", "pt-chart/r-744.html", "tools/index.html", "tools/superheat-subcooling.html", "tools/superheat-subcooling.js", "tools/leak-rate.html", "tools/leak-rate.js", "tools/pt-data.js", "cheat-sheet/index.html", "cheat-sheet/preview-1.png", "cheat-sheet/preview-2.png"
+    "pt.css", "pt-chart/index.html", "pt-chart/r-1234yf.html", "pt-chart/r-134a.html", "pt-chart/r-22.html", "pt-chart/r-290.html", "pt-chart/r-32.html", "pt-chart/r-404a.html", "pt-chart/r-407c.html", "pt-chart/r-410a.html", "pt-chart/r-448a.html", "pt-chart/r-449a.html", "pt-chart/r-454b.html", "pt-chart/r-513a.html", "pt-chart/r-744.html", "tools/index.html", "tools/superheat-subcooling.html", "tools/superheat-subcooling.js", "tools/leak-rate.html", "tools/leak-rate.js", "tools/pt-data.js", "cheat-sheet/index.html", "cheat-sheet/restore.js", "cheat-sheet/save-code.js", "cheat-sheet/preview-1.png", "cheat-sheet/preview-2.png"
 ]
 for name in files:
     (out / name).parent.mkdir(parents=True, exist_ok=True)

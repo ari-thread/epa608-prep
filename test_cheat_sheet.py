@@ -115,6 +115,9 @@ for (const method of ['GET','HEAD']) {
   assert.equal((await call('/cheat-sheet/d-missing/',method)).status,404);
   assert.equal((await call('/cheat-sheet/thanks-missing',method)).status,404);
 }
+for (const name of ['restore.js', 'save-code.js']) {
+  assert.equal((await call('/cheat-sheet/' + name)).status,200);
+}
 const pdf = await call('/cheat-sheet/d-valid/file.pdf');
 assert.equal(pdf.headers.get('Cache-Control'),'private, no-store');
 assert.equal((await call('/cheat-sheet/thanks-valid.html')).status,308);
@@ -128,6 +131,15 @@ assert.equal((await call('/','GET','www.608fieldprep.com')).status,301);
             cwd=ROOT, text=True, capture_output=True
         )
         self.assertEqual(p.returncode, 0, p.stderr)
+
+
+    def test_restore_does_not_expose_private_download(self):
+        public = (ROOT / "cheat-sheet" / "index.html").read_text()
+        script = (ROOT / "cheat-sheet" / "restore.js").read_text()
+        self.assertIn('id="cs-restore"', public)
+        self.assertIn('src="./restore.js"', public)
+        self.assertNotIn("/cheat-sheet/d-", public + script)
+        self.assertIn("https://license.608fieldprep.com", script)
 
 
 if __name__ == "__main__":

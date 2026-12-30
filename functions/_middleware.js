@@ -8,6 +8,8 @@ const publicCheatSheetPaths = new Set([
   "/cheat-sheet/",
   "/cheat-sheet/index",
   "/cheat-sheet/index.html",
+  "/cheat-sheet/restore.js",
+  "/cheat-sheet/save-code.js",
   "/cheat-sheet/preview-1.png",
   "/cheat-sheet/preview-2.png",
 ]);

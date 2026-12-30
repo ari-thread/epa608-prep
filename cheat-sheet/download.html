@@ -27,9 +27,14 @@
 <h1>Thank you for your purchase</h1>
 <p>Your 608 &amp; 609 Cheat Sheet is ready.</p>
 <p class="cs-dl"><a class="btn primary" href="{{CHEAT_SHEET_PDF_PATH}}" download>Download the PDF (2 pages)</a></p>
+<section id="cs-save" hidden>
+<p>To download this PDF on another device, go to <a href="../cheat-sheet/#restore">the cheat sheet page</a>. Use your checkout email and the last 4 digits of your card. If you paid without a card, save this private checkout code:</p>
+<div class="restore-form"><label for="cs-saved-code">Your checkout code</label><input id="cs-saved-code" type="text" readonly></div>
+</section>
 <p>Please save the file to your device. If you bookmark this page, you can come back to download it again. If the download does not work, reply to your Stripe receipt email and it will be sorted out.</p>
 <p><a href="../index.html">Back to 608 Field Prep</a> · <a href="../609/">609 Field Prep</a></p>
 </main>
 <footer class="footer"><p>Independent study material. Not affiliated with or endorsed by the U.S. EPA or ESCO Institute. Regulations can change; check the current eCFR.</p></footer>
+<script src="../cheat-sheet/save-code.js"></script>
 </body>
 </html>
